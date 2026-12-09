@@ -2,12 +2,6 @@
   "permissions": {
     "defaultMode": "auto",
     "allow": [
-      "Bash(sudo apt-get:*)",
-      "Bash(sudo apt:*)",
-      "Bash(sudo dpkg:*)",
-      "Bash(sudo gpg:*)",
-      "Bash(sudo systemctl:*)",
-      "Bash(sudo update-alternatives:*)",
       "Bash(apt-cache:*)",
       "Bash(dpkg -l:*)",
       "Bash(dpkg -s:*)",

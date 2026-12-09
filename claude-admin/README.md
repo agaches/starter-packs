@@ -62,7 +62,7 @@ sed -e "s|__WORKDIR__|$HOME/admin-workdir|" -e "s|__CLAUDE_BIN__|$HOME/.local/bi
   - ajouter les gestionnaires du poste (`pipx`, `pnpm`…) à `allow` ;
   - chemins absolus : deux barres obliques, `Edit(//etc/…)` ; une seule = relatif au fichier de settings, règle inopérante ;
   - les motifs sont des préfixes : `sudo -E cargo` échappe à `Bash(sudo cargo:*)` ;
-  - pas de `sudo tee`, `sudo cp`, `sudo sh` en `allow` : écriture root sur n'importe quel fichier, `/etc/sudoers.d` compris, ce qui contourne les `Edit(…)` de `deny` ;
+  - aucun `sudo` en `allow` : le mot de passe est demandé de façon interactive, l'agent ne peut pas le saisir. Il prépare la commande, l'utilisateur la lance. Les `sudo` de `deny` restent en garde-fou (poste en `NOPASSWD`, ticket sudo encore valide) ;
   - pas de `npx` en `allow` : exécute un paquet npm arbitraire sans l'audit des sources non officielles ;
   - séparation stricte : ajouter `Edit(//chemin/des/depots/**)` à `deny` ;
   - `defaultMode` : remplacer `auto` par `default` si la version de Claude Code ne propose pas ce mode.
