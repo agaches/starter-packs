@@ -22,6 +22,12 @@ d'installation) ; ne pas y écrire sans demande explicite.
   cargo doit apparaître tel quel.
 - `sudo` sans terminal est impossible pour l'agent : préparer la commande (ou l'étape d'un
   script) et la faire lancer par l'utilisateur.
+  - Commande ponctuelle : la donner avec tous ses flags, à taper avec le préfixe `!`
+    (`! sudo apt-get install <paquet>`). La sortie arrive dans la session : la vérifier et la
+    consigner dans le journal.
+  - Script : l'utilisateur le lance dans un vrai terminal. L'agent peut en lancer l'aperçu
+    (`--dry-run`) s'il en a un.
+  - Portée utilisateur (cargo, rustup, uv…) : l'agent exécute lui-même.
 
 ## Sources non officielles
 
