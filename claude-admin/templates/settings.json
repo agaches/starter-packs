@@ -40,6 +40,9 @@
       "Bash(sudo rustup:*)",
       "Bash(sudo uv:*)",
       "Bash(sudo uvx:*)",
+      "Bash(su:*)",
+      "Bash(pkexec:*)",
+      "Bash(doas:*)",
       "Edit(//etc/sudoers)",
       "Edit(//etc/sudoers.d/**)"
     ]

@@ -62,7 +62,9 @@ sed -e "s|__WORKDIR__|$HOME/admin-workdir|" -e "s|__CLAUDE_BIN__|$HOME/.local/bi
   - ajouter les gestionnaires du poste (`pipx`, `pnpm`…) à `allow` ;
   - chemins absolus : deux barres obliques, `Edit(//etc/…)` ; une seule = relatif au fichier de settings, règle inopérante ;
   - les motifs sont des préfixes : `sudo -E cargo` échappe à `Bash(sudo cargo:*)` ;
-  - aucun `sudo` en `allow` : le mot de passe est demandé de façon interactive, l'agent ne peut pas le saisir. Il prépare la commande, l'utilisateur la lance. Les `sudo` de `deny` restent en garde-fou (poste en `NOPASSWD`, ticket sudo encore valide) ;
+  - aucun `sudo` en `allow` : inutile avec mot de passe (l'agent n'a pas de terminal pour le saisir), dangereux sans (`NOPASSWD` : `sudo apt-get`, `dpkg`, `systemctl` passeraient sans validation). L'agent prépare la commande, l'utilisateur la lance ;
+  - les `sudo` de `deny` visent le cas `NOPASSWD`. Un mot de passe tapé dans ton terminal ne sert pas à l'agent (`timestamp_type=tty` par défaut sur Ubuntu/Mint), sauf `timestamp_type=global` ou `!tty_tickets` dans sudoers ;
+  - `deny` sur `sudo` ne ferme pas les autres voies vers root : `su`, `pkexec` (polkit peut ouvrir une fenêtre de mot de passe), `doas`. Le template les refuse aussi ;
   - pas de `npx` en `allow` : exécute un paquet npm arbitraire sans l'audit des sources non officielles ;
   - séparation stricte : ajouter `Edit(//chemin/des/depots/**)` à `deny` ;
   - `defaultMode` : remplacer `auto` par `default` si la version de Claude Code ne propose pas ce mode.
