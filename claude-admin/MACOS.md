@@ -2,7 +2,7 @@
 
 Écarts à appliquer à `PROMPT-INSTALL.md` et `PROMPT-PREMIER-LANCEMENT.md`. Les modèles de `templates/` restent écrits pour Debian/Ubuntu : l'adaptation se fait sur les copies, dans `~/.claude-admin`.
 
-Testé sur macOS 27.2 (arm64), zsh, Homebrew, Claude Code 2.1.348 : installation, chargement de la fonction, `--version`. Le premier lancement interactif n'a pas été testé.
+Testé sur macOS 27.2 (arm64), zsh, Homebrew, Claude Code 2.1.348 : installation, chargement de la fonction, `--version`, premier lancement interactif (sans le point 4 ci-dessous).
 
 ## Installation
 
@@ -12,6 +12,7 @@ Testé sur macOS 27.2 (arm64), zsh, Homebrew, Claude Code 2.1.348 : installation
 | 0. Droits | | `dseditgroup -o checkmember -m "$(id -un)" admin` : hors du groupe `admin`, `sudo` est normalement refusé |
 | 2. Settings | `settings.json` | copié tel quel (voir « Permissions ») |
 | 3. Inventaire | apt, dpkg, flatpak, snap | `brew --version`, `brew --prefix`, `brew tap`, `brew list --formula`, `brew list --cask`, `xcode-select -p`, `softwareupdate` |
+| 3. Outils absents | `command -v` | recouper avec `brew list --formula` : une formule installée mais non liée est hors PATH, pas absente |
 | 3. pip bloqué | `/usr/lib/python3*/EXTERNALLY-MANAGED` | même fichier, dans la stdlib du python3 de Homebrew (commande ci-dessous) |
 | 4. `__DEPOTS_APT__` | Fichier, URL, Suite | Tap, URL, Branche ; section renommée « Taps Homebrew tiers configurés » |
 | 6. Fonction | `~/.bashrc` | `~/.zshrc` (même contenu, la syntaxe est valide en zsh) ; copie `~/.zshrc.bak-<horodatage>` |
@@ -50,13 +51,19 @@ git -C "$(brew --repository <tap>)" remote get-url origin
 
 ## Premier lancement
 
-Remplacer les points 3 et 4 de `PROMPT-PREMIER-LANCEMENT.md`, propres à apt, par :
+Remplacer les points 3, 4 et 5 de `PROMPT-PREMIER-LANCEMENT.md`, propres à Linux, par :
 
 ```text
 3. Pour chaque tap Homebrew tiers de l'inventaire : est-ce le tap officiel du projet, quelles
-   formules ou casks installés en viennent, et date du dernier commit. Complète la section
-   « Taps Homebrew tiers configurés » du CLAUDE.md.
-4. Signale les taps inutilisés ou abandonnés. Ne corrige rien, propose.
+   formules ou casks installés en viennent, date du dernier commit (lue sur GitHub : le clone
+   local peut être en retard, ou vide), et tap ou formule approuvés ou non dans
+   ~/.homebrew/trust.json. Complète la section « Taps Homebrew tiers configurés » du CLAUDE.md.
+4. Signale les taps inutilisés, abandonnés ou non approuvés. Ne corrige rien, propose.
+5. Liste les outils installés hors gestionnaire de paquets (binaires dans /usr/local/bin,
+   ~/.local/bin, ~/.cargo/bin, dossiers dans ~/ ou /opt sauf /opt/homebrew, applications de
+   /Applications et ~/Applications sans cask), avec leur version et leur mode de mise à jour.
+   Signale à part les outils de gestion d'entreprise (MDM, VPN, antivirus) : ne pas y toucher.
+   Ajoute-les au CLAUDE.md, section « Outils hors gestionnaire de paquets ».
 ```
 
 ## Pièges possibles
@@ -67,3 +74,6 @@ Remplacer les points 3 et 4 de `PROMPT-PREMIER-LANCEMENT.md`, propres à apt, pa
 - Liens de `~/.cargo/bin` cassés s'ils visent un `rustup-init` que Homebrew ne fournit plus.
 - Deux `python3` : Homebrew et `/usr/bin/python3` (Command Line Tools), où pip n'est pas forcément bloqué.
 - Même chemin répété par `type -a` : doublon dans le PATH, pas une seconde installation.
+- Tap non approuvé : brew refuse de charger la formule (`Refusing to load formula … from untrusted tap`), et `brew outdated` sans argument l'omet sans erreur. Interroger chaque formule par son nom complet. N'approuver (`brew trust --formula <tap>/<formule>`) qu'après audit, et la formule plutôt que le tap entier.
+- Même nom, autre logiciel : le cask `orca` de homebrew/cask n'est pas `stablyai/orca/orca`. Utiliser le nom complet `<tap>/<nom>`.
+- Version d'un cask dans un script : `brew list --cask --versions <nom>` ; sans `--cask`, la sortie peut être vide.
