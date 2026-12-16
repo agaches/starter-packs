@@ -1,6 +1,6 @@
 # Prompt de premier lancement
 
-À coller dans `claude-admin`, après la première connexion.
+À coller dans `claude-admin`, après la première connexion. Sur macOS, remplacer les points 3 et 4 par ceux de [`MACOS.md`](MACOS.md).
 
 ---
 
