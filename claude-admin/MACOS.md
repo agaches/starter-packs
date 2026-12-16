@@ -1,8 +1,8 @@
 # claude-admin sur macOS
 
-Écarts à appliquer à `PROMPT-INSTALL.md` et `PROMPT-PREMIER-LANCEMENT.md`. Les modèles de `templates/` restent écrits pour Debian/Ubuntu : l'adaptation se fait sur les copies, dans `~/.claude-admin`.
+Écarts à appliquer à `PROMPT-INSTALL.md`. Le premier lancement a son propre prompt : [`PROMPT-PREMIER-LANCEMENT-MACOS.md`](PROMPT-PREMIER-LANCEMENT-MACOS.md). Les modèles de `templates/` restent écrits pour Debian/Ubuntu : l'adaptation se fait sur les copies, dans `~/.claude-admin`.
 
-Testé sur macOS 27.2 (arm64), zsh, Homebrew, Claude Code 2.1.348 : installation, chargement de la fonction, `--version`, premier lancement interactif (sans le point 4 ci-dessous).
+Testé sur macOS 27.2 (arm64), zsh, Homebrew, Claude Code 2.1.348 : installation, chargement de la fonction, `--version`, premier lancement interactif (avec une version antérieure du prompt, sans le point 4).
 
 ## Installation
 
@@ -51,20 +51,7 @@ git -C "$(brew --repository <tap>)" remote get-url origin
 
 ## Premier lancement
 
-Remplacer les points 3, 4 et 5 de `PROMPT-PREMIER-LANCEMENT.md`, propres à Linux, par :
-
-```text
-3. Pour chaque tap Homebrew tiers de l'inventaire : est-ce le tap officiel du projet, quelles
-   formules ou casks installés en viennent, date du dernier commit (lue sur GitHub : le clone
-   local peut être en retard, ou vide), et tap ou formule approuvés ou non dans
-   ~/.homebrew/trust.json. Complète la section « Taps Homebrew tiers configurés » du CLAUDE.md.
-4. Signale les taps inutilisés, abandonnés ou non approuvés. Ne corrige rien, propose.
-5. Liste les outils installés hors gestionnaire de paquets (binaires dans /usr/local/bin,
-   ~/.local/bin, ~/.cargo/bin, dossiers dans ~/ ou /opt sauf /opt/homebrew, applications de
-   /Applications et ~/Applications sans cask), avec leur version et leur mode de mise à jour.
-   Signale à part les outils de gestion d'entreprise (MDM, VPN, antivirus) : ne pas y toucher.
-   Ajoute-les au CLAUDE.md, section « Outils hors gestionnaire de paquets ».
-```
+Coller le prompt de [`PROMPT-PREMIER-LANCEMENT-MACOS.md`](PROMPT-PREMIER-LANCEMENT-MACOS.md), complet : rien à remplacer.
 
 ## Pièges possibles
 

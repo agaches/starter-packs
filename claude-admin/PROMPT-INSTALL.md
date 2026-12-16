@@ -93,5 +93,6 @@ Termine par :
 - le retour arrière exact : restaurer la copie de ~/.bashrc, rm -rf ~/.claude-admin, et
   supprimer le dossier de travail s'il est vide ;
 - ce que je dois faire ensuite : ouvrir un nouveau terminal (ou source ~/.bashrc), lancer
-  claude-admin, me connecter, puis coller le prompt de PROMPT-PREMIER-LANCEMENT.md.
+  claude-admin, me connecter, puis coller le prompt de
+  PROMPT-PREMIER-LANCEMENT-LINUX.md (ou PROMPT-PREMIER-LANCEMENT-MACOS.md sur macOS).
 ```
