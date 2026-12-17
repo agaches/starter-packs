@@ -25,8 +25,14 @@ d'installation) ; ne pas y écrire sans demande explicite.
   - Commande ponctuelle : la donner avec tous ses flags, à taper avec le préfixe `!`
     (`! sudo apt-get install <paquet>`). La sortie arrive dans la session : la vérifier et la
     consigner dans le journal.
-  - Script : l'utilisateur le lance dans un vrai terminal. L'agent peut en lancer l'aperçu
-    (`--dry-run`) s'il en a un.
+  - Script : jamais lancé en `sudo` depuis le home. Un script que l'utilisateur peut modifier
+    et qu'il lance en root ouvre root à tout processus qui tourne sous son nom (`postinstall`
+    npm, `curl … | sh`, autre session Claude). L'agent écrit le script dans `~/admin/` et peut
+    en lancer l'aperçu (`--dry-run`) s'il en a un. L'utilisateur relit l'écart avec la version
+    en place (`diff /usr/local/sbin/<script> ~/admin/<script>`), puis le promeut dans un
+    dossier qui appartient à root (vérifier avec `ls -ld /usr/local/sbin`) :
+    `sudo install -o root -g root -m 755 ~/admin/<script> /usr/local/sbin/`.
+    Il lance ensuite `sudo /usr/local/sbin/<script>` dans un vrai terminal.
   - Portée utilisateur (cargo, rustup, uv…) : l'agent exécute lui-même.
 
 ## Sources non officielles
