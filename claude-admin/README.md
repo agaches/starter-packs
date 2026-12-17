@@ -23,7 +23,7 @@ Une seconde instance Claude Code, dédiée à l'installation et à la mise à jo
 | `PROMPT-PREMIER-LANCEMENT-MACOS.md` | Même prompt pour macOS : contrôle, taps Homebrew, outils hors gestionnaire |
 | `MACOS.md` | Écarts à appliquer sur macOS (zsh, Homebrew) |
 | `templates/CLAUDE.md` | Rôle, règles d'exécution, grille d'audit, pièges ; inventaire à compléter (marqueurs `__…__`) |
-| `templates/settings.json` | Permissions : 31 autorisations, 15 refus, mode `auto`, aucun hook |
+| `templates/settings.json` | Permissions : 22 autorisations, 18 refus, mode `auto`, aucun hook |
 | `templates/bashrc-claude-admin.sh` | Fonction de lancement `claude-admin` (marqueurs `__WORKDIR__`, `__CLAUDE_BIN__`) |
 | `templates/journal.md` | En-tête et format d'entrée du journal |
 
