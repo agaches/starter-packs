@@ -28,7 +28,9 @@ RÈGLES
 
 ÉTAPE 0 — VÉRIFICATIONS (lecture seule)
 1. Système : cat /etc/os-release ; uname -r. Ce pack vise Linux de la famille Debian/Ubuntu
-   (Ubuntu, Debian, Linux Mint). Autre système : dis-le et demande si on continue.
+   (Ubuntu, Debian, Linux Mint). Sur macOS : lis MACOS.md et applique ses écarts à chaque
+   étape (~/.zshrc au lieu de ~/.bashrc, Homebrew au lieu d'apt). Autre système : dis-le et
+   demande si on continue.
 2. Claude Code : claude --version ; type -a claude ; readlink -f "$(command -v claude)".
    Plusieurs copies dans le PATH (npm et native par exemple) : signale-le, propose de garder
    l'installation native (~/.local/bin/claude), mais ne supprime rien.
@@ -91,5 +93,6 @@ Termine par :
 - le retour arrière exact : restaurer la copie de ~/.bashrc, rm -rf ~/.claude-admin, et
   supprimer le dossier de travail s'il est vide ;
 - ce que je dois faire ensuite : ouvrir un nouveau terminal (ou source ~/.bashrc), lancer
-  claude-admin, me connecter, puis coller le prompt de PROMPT-PREMIER-LANCEMENT.md.
+  claude-admin, me connecter, puis coller le prompt de
+  PROMPT-PREMIER-LANCEMENT-LINUX.md (ou PROMPT-PREMIER-LANCEMENT-MACOS.md sur macOS).
 ```

@@ -19,7 +19,9 @@ Une seconde instance Claude Code, dédiée à l'installation et à la mise à jo
 | Fichier | Rôle |
 |---|---|
 | `PROMPT-INSTALL.md` | Prompt à coller dans `claude` : vérifie, relève l'inventaire, crée l'instance |
-| `PROMPT-PREMIER-LANCEMENT.md` | Prompt à coller dans `claude-admin` : contrôle, dépôts apt et empreintes, outils hors gestionnaire |
+| `PROMPT-PREMIER-LANCEMENT-LINUX.md` | Prompt à coller dans `claude-admin` sur Linux : contrôle, dépôts apt et empreintes, outils hors gestionnaire |
+| `PROMPT-PREMIER-LANCEMENT-MACOS.md` | Même prompt pour macOS : contrôle, taps Homebrew, outils hors gestionnaire |
+| `MACOS.md` | Écarts à appliquer sur macOS (zsh, Homebrew) |
 | `templates/CLAUDE.md` | Rôle, règles d'exécution, grille d'audit, pièges ; inventaire à compléter (marqueurs `__…__`) |
 | `templates/settings.json` | Permissions : 31 autorisations, 15 refus, mode `auto`, aucun hook |
 | `templates/bashrc-claude-admin.sh` | Fonction de lancement `claude-admin` (marqueurs `__WORKDIR__`, `__CLAUDE_BIN__`) |
@@ -28,6 +30,7 @@ Une seconde instance Claude Code, dédiée à l'installation et à la mise à jo
 ## Prérequis
 
 - Linux famille Debian/Ubuntu (Ubuntu, Debian, Linux Mint) ; bash
+- macOS : possible avec les adaptations de [`MACOS.md`](MACOS.md) ; zsh, Homebrew
 - Claude Code ≥ 2.1.335, installation native de préférence (`~/.local/bin/claude`)
 - `python3` (validation du JSON), `git`
 
@@ -42,7 +45,7 @@ claude
 - Coller le bloc de `PROMPT-INSTALL.md`.
 - Claude vérifie le poste, pose deux questions (dossier de travail, binaire), relève l'inventaire, crée `~/.claude-admin` et ajoute la fonction à `~/.bashrc` (copie horodatée avant).
 - Aucun `sudo`, rien d'écrasé : s'arrête si `~/.claude-admin` existe déjà.
-- Puis : nouveau terminal, `claude-admin`, connexion, coller `PROMPT-PREMIER-LANCEMENT.md`.
+- Puis : nouveau terminal, `claude-admin`, connexion, coller `PROMPT-PREMIER-LANCEMENT-LINUX.md` (ou `PROMPT-PREMIER-LANCEMENT-MACOS.md` sur macOS).
 
 ## Installation manuelle
 

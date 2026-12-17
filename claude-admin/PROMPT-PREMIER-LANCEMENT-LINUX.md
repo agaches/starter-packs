@@ -1,6 +1,6 @@
-# Prompt de premier lancement
+# Prompt de premier lancement (Linux)
 
-À coller dans `claude-admin`, après la première connexion.
+À coller dans `claude-admin`, après la première connexion. Sur macOS : [`PROMPT-PREMIER-LANCEMENT-MACOS.md`](PROMPT-PREMIER-LANCEMENT-MACOS.md). Les points 1, 2 et 6 et la première phrase du point 7 sont communs aux deux versions : reporter toute modification dans l'autre.
 
 ---
 
