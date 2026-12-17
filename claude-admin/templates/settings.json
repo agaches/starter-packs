@@ -8,7 +8,6 @@
       "Bash(cargo:*)",
       "Bash(rustup:*)",
       "Bash(uv:*)",
-      "Bash(uvx:*)",
       "Bash(flatpak:*)",
       "Bash(npm:*)",
       "Bash(snap list:*)",
