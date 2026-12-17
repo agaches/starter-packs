@@ -65,7 +65,7 @@ sed -e "s|__WORKDIR__|$HOME/admin-workdir|" -e "s|__CLAUDE_BIN__|$HOME/.local/bi
   - aucun `sudo` en `allow` : inutile avec mot de passe (l'agent n'a pas de terminal pour le saisir), dangereux sans (`NOPASSWD` : `sudo apt-get`, `dpkg`, `systemctl` passeraient sans validation). L'agent prépare la commande, l'utilisateur la lance ;
   - les `sudo` de `deny` visent le cas `NOPASSWD`. Un mot de passe tapé dans ton terminal ne sert pas à l'agent (`timestamp_type=tty` par défaut sur Ubuntu/Mint), sauf `timestamp_type=global` ou `!tty_tickets` dans sudoers ;
   - `deny` sur `sudo` ne ferme pas les autres voies vers root : `su`, `pkexec` (polkit peut ouvrir une fenêtre de mot de passe), `doas`. Le template les refuse aussi ;
-  - pas de `npx` en `allow` : exécute un paquet npm arbitraire sans l'audit des sources non officielles ;
+  - ni `npx` ni `uvx` en `allow` : exécutent un paquet arbitraire sans l'audit des sources non officielles ;
   - séparation stricte : ajouter `Edit(//chemin/des/depots/**)` à `deny` ;
   - `defaultMode` : remplacer `auto` par `default` si la version de Claude Code ne propose pas ce mode.
 - `CLAUDE.md` : ajouter une section par outil délicat, ou une liste de docs de référence (`docs/<outil>.md`).
